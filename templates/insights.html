@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Model Insights - DigitAI{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Model <span class="grad">Insights</span></h1>
+  <p>How the ANN and CNN performed on the 10,000 MNIST test images.</p>
+</section>
+
+{% if not metrics %}
+<div class="notice">No reports yet. Run <code>python train_model.py</code> and <code>python train_cnn.py</code> to generate charts and metrics.</div>
+{% else %}
+
+<section class="card wide">
+  <h2>Test accuracy comparison</h2>
+  <table class="tbl">
+    <thead><tr><th>Model</th><th>Test accuracy</th><th>Test loss</th><th>Parameters</th><th>Epochs</th></tr></thead>
+    <tbody>
+    {% for key, m in metrics.items() %}
+      <tr><td>{{ key|upper }}</td><td><b>{{ m.test_accuracy }}%</b></td><td>{{ m.test_loss }}</td><td>{{ "{:,}".format(m.params) }}</td><td>{{ m.epochs }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% for key, m in metrics.items() %}
+<section class="card wide">
+  <h2>{{ key|upper }} model</h2>
+  <div class="charts">
+    <img src="{{ url_for('static', filename='img/' ~ key ~ '_accuracy.png') }}" alt="{{ key }} accuracy curve">
+    <img src="{{ url_for('static', filename='img/' ~ key ~ '_loss.png') }}" alt="{{ key }} loss curve">
+    <img src="{{ url_for('static', filename='img/' ~ key ~ '_confusion.png') }}" alt="{{ key }} confusion matrix">
+  </div>
+
+  <h3>Most confused digits</h3>
+  {% if m.top_confusions %}
+  <ul class="conf-list">
+    {% for c in m.top_confusions %}
+      <li>True <b>{{ c.true }}</b> predicted as <b>{{ c.pred }}</b> &mdash; {{ c.count }} times</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <p class="hint">Commonly confused pairs in MNIST include 4/9 and 3/5/8 because their shapes overlap.</p>
+
+  <details>
+    <summary>Architecture summary</summary>
+    <pre>{{ m.summary }}</pre>
+  </details>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

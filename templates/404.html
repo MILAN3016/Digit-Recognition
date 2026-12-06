@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found - DigitAI{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1 class="grad">404</h1>
+  <p>That page does not exist.</p>
+  <p><a class="btn primary" href="{{ url_for('index') }}">Back to the drawing board</a></p>
+</section>
+{% endblock %}

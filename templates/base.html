@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DigitAI - Handwritten Digit Recognition{% endblock %}</title>
+  <meta name="description" content="Draw a digit and get an instant ANN or CNN prediction trained on MNIST.">
+  <meta property="og:title" content="DigitAI - Handwritten Digit Recognition">
+  <meta property="og:description" content="Draw a digit and get an instant prediction from an ANN or CNN trained on MNIST.">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="{{ url_for('index') }}"><span class="logo">D</span> DigitAI</a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Recognize</a>
+      <a href="{{ url_for('insights') }}" {% if request.endpoint == 'insights' %}aria-current="page"{% endif %}>Model Insights</a>
+    </nav>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="foot">Built with Flask, TensorFlow/Keras and the MNIST dataset (60k train / 10k test images).</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

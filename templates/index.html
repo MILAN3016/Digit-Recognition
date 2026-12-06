@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Draw a digit. <span class="grad">Let the AI guess.</span></h1>
+  <p>Sketch any digit from 0 to 9 and a neural network trained on MNIST predicts it instantly.</p>
+</section>
+
+{% if not models %}
+<div class="notice">No trained model found. Run <code>python train_model.py</code> (and optionally <code>python train_cnn.py</code>), then restart the app.</div>
+{% endif %}
+
+<div class="grid">
+  <!-- Drawing card -->
+  <section class="card" aria-labelledby="draw-h">
+    <h2 id="draw-h">Draw here</h2>
+    <canvas id="canvas" width="280" height="280" role="img"
+            aria-label="Drawing canvas. Draw a digit with mouse, finger or stylus."></canvas>
+
+    <div class="row">
+      <label for="modelSelect">Model</label>
+      <select id="modelSelect" aria-label="Choose model">
+        {% if 'ann' in models %}<option value="ann">ANN (Dense)</option>{% endif %}
+        {% if 'cnn' in models %}<option value="cnn">CNN (Convolutional)</option>{% endif %}
+      </select>
+    </div>
+
+    <div class="row">
+      <label for="brush">Brush</label>
+      <input type="range" id="brush" min="8" max="35" value="20" aria-label="Brush size">
+      <span id="brushVal">20</span>
+    </div>
+
+    <div class="row buttons">
+      <button id="predictBtn" class="btn primary" aria-label="Predict digit">
+        <span class="spinner" hidden></span><span class="label">Predict</span>
+      </button>
+      <button id="undoBtn" class="btn" aria-label="Undo last stroke">Undo</button>
+      <button id="clearBtn" class="btn" aria-label="Clear canvas">Clear</button>
+    </div>
+
+    <label class="check"><input type="checkbox" id="liveMode"> Live mode (predict after each stroke)</label>
+    <p class="hint">Shortcuts: <kbd>Enter</kbd> predict &middot; <kbd>Esc</kbd> clear &middot; <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</p>
+  </section>
+
+  <!-- Result card -->
+  <section class="card" aria-labelledby="res-h" aria-live="polite">
+    <h2 id="res-h">Prediction</h2>
+    <div class="result">
+      <div id="digit" class="digit">?</div>
+      <div id="confidence" class="conf">Draw a digit and press Predict</div>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="bars" class="bars" aria-label="Probability for each digit"></div>
+
+    <div id="feedbackBox" class="feedback" hidden>
+      <h3>Was this correct?</h3>
+      <div class="row">
+        <label for="correctLabel">Correct digit</label>
+        <input type="number" id="correctLabel" min="0" max="9" placeholder="0-9">
+        <button id="sendFeedback" class="btn">Submit</button>
+      </div>
+      <p id="fbMsg" class="hint"></p>
+    </div>
+
+    <h3>History</h3>
+    <ul id="history" class="history"></ul>
+    <button id="clearHistory" class="link">Clear history</button>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

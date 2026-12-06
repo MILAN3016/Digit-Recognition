@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+venv/
+feedback/*.npy
+model/*.keras
+model/*.h5
+.pytest_cache/

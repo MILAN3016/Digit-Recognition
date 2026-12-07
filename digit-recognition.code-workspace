@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../.pytest_cache"
+		},
+		{
+			"path": "../.venv"
+		}
+	]
+}
